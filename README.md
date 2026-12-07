@@ -19,12 +19,12 @@ KICE 한국교육과정평가원의 초등 기초학력 지원 디지털 콘텐�
 
 ## 무엇을 풀었나
 
-차시는 기획 스토리보드와 Figma 디자인을 보고 만듭니다. 처음에는 만든 뒤 사람이 미리보기를 열어 누르고 들어 보며 확인했고, 검수에서 같은 종류의 실수가 여러 번 돌아왔습니다. 예를 들면 다 맞혀도 다음 단추가 열리지 않는 쪽, 오답 흐림이 쪽마다 다른 값, 낭독 글의 조사가 숫자 읽기와 맞지 않는 문장, Figma 에 있는 마침표가 빠진 제목 같은 것입니다.
+차시는 기획 스토리보드와 Figma 디자인을 보고 만듭니다. 처음에는 만든 뒤 사람이 미리보기를 열어 누르고 들어 보며 확인했고, 검수에서 같은 종류의 실수가 여러 번 돌아왔습니다. 예를 들면 다 맞혀도 다음 단추가 열리지 않는 쪽, 오답 흐림이 쪽마다 다른 값, 낭독 글의 조사가 숫자 읽기와 맞지 않는 문장, Figma에 있는 마침표가 빠진 제목 같은 것입니다.
 
 그래서 두 가지 규칙을 정했습니다.
 
 1. 기계로 확인할 수 있는 것은 점검기가 보고, 파이프라인은 사람 판단이 필요한 곳에서만 멈춥니다.
-2. 같은 실수가 두 번 나오면 사람이 기억하는 대신 점검기나 파이프라인 규칙으로 막습니다. 이렇게 쌓인 목록이 [docs/recurrence.md](docs/recurrence.md) 입니다. 원본 55항목을 53줄로 묶었고, 그 가운데 21줄은 이 저장소의 장치로 막습니다.
+2. 같은 실수가 두 번 나오면 사람이 기억하는 대신 점검기나 파이프라인 규칙으로 막습니다. 이렇게 쌓인 목록이 [docs/recurrence.md](docs/recurrence.md)입니다. 원본 55항목을 53줄로 묶었고, 그 가운데 21줄은 이 저장소의 장치로 막습니다.
 
 ## 구성
 
@@ -34,28 +34,28 @@ KICE 한국교육과정평가원의 초등 기초학력 지원 디지털 콘텐�
 | [checks/](checks/) | 점검기 10개와 도움 파일. 글, 소리, 미리보기, Figma 대조 |
 | [runtime/](runtime/) | 샘플 차시를 그리는 작은 미리보기 화면. 회사 편집기 대신 점검기가 여는 곳 |
 | [samples/courses/](samples/courses/) | 지어낸 샘플 차시 2개. 하나는 모두 통과하고 하나는 잘못을 일부러 넣었습니다 |
-| [board/](board/) | AI 작업자 현황판. Claude Code 를 여러 계정에서 헤드리스로 돌리고 대화와 사용량을 봅니다 |
+| [board/](board/) | AI 작업자 현황판. Claude Code를 여러 계정에서 헤드리스로 돌리고 대화와 사용량을 봅니다 |
 | [notify/](notify/) | 기획과 디자인 새 판, 다른 사람의 검수 새 건을 윈도 알림으로 알려 줍니다 |
 | [excerpts/](excerpts/) | 원본 편집기에서만 도는 코드 발췌 2개. 잠금 알럿과 쪽 복귀 때 이어 가기 |
 | [docs/recurrence.md](docs/recurrence.md) | 실수 유형과 막는 장치 표 |
 
 ## 실행
 
-Node.js 24 이상과 Chrome 이 필요합니다. Chrome 이 없으면 `npx playwright install chromium` 으로 받습니다.
+Node.js 24 이상과 Chrome이 필요합니다. Chrome이 없으면 `npx playwright install chromium`으로 받습니다.
 
 ```bash
 npm install
 npm run preview          # 미리보기 화면 http://localhost:5180/?course=DEMO-KO-001&page=1
 ```
 
-다른 터미널에서 마무리 게이트를 돌립니다. `--check-only` 는 기록을 남기지 않고 점검만 합니다.
+다른 터미널에서 마무리 게이트를 돌립니다. `--check-only`는 기록을 남기지 않고 점검만 합니다.
 
 ```bash
 node pipeline/make.ts finish DEMO-KO-001 최종안 "시험" --check-only   # 끝 코드 0
 node pipeline/make.ts finish DEMO-MA-002 최종안 "시험" --check-only   # 끝 코드 1
 ```
 
-점검기는 하나씩 돌릴 수도 있습니다. 모든 점검기가 같은 꼴을 따릅니다. 끝 코드 0은 통과, 1은 멈춤, 2는 서버가 꺼져 있는 것처럼 점검을 못 한 경우입니다. 출력 줄 머리의 `✗` 는 멈춤, `⚠` 는 알림, `✓` 는 통과입니다.
+점검기는 하나씩 돌릴 수도 있습니다. 모든 점검기가 같은 꼴을 따릅니다. 끝 코드 0은 통과, 1은 멈춤, 2는 서버가 꺼져 있는 것처럼 점검을 못 한 경우입니다. 출력 줄 머리의 `✗`는 멈춤, `⚠`는 알림, `✓`는 통과입니다.
 
 ```bash
 node checks/click-smoke.mjs DEMO-MA-002
@@ -64,13 +64,13 @@ node checks/nar-josa-check.mjs DEMO-MA-002
 
 ## 게이트 파이프라인
 
-`make.ts` 는 차시 하나를 아래 명령으로 돌립니다.
+`make.ts`는 차시 하나를 아래 명령으로 돌립니다.
 
 | 명령 | 하는 일 |
 |---|---|
-| `start <차시>` | 지난 기록과 지금 판을 쪽별로 견줘 바뀐 쪽을 표시하고 작업지 `start.md` 를 씁니다 |
+| `start <차시>` | 지난 기록과 지금 판을 쪽별로 견줘 바뀐 쪽을 표시하고 작업지 `start.md`를 씁니다 |
 | `pin <차시>` | 일을 시작할 때 스토리보드와 디자인 판을 고정합니다. 일 도중 새 판이 올라와도 고정한 판으로 끝내고, 다음 일이 새 판과의 차이만 봅니다 |
-| `finish <차시> <1차안 또는 최종안> "<메모>"` | 아래 점검을 차례로 돌리고, 모두 통과하면 만든 기록 `built.json` 을 남깁니다 |
+| `finish <차시> <1차안 또는 최종안> "<메모>"` | 아래 점검을 차례로 돌리고, 모두 통과하면 만든 기록 `built.json`을 남깁니다 |
 | `reviews <차시>` | walk 차례 파일만 다시 돌립니다 |
 
 마무리 점검의 차례입니다. 미리보기가 필요 없는 점검을 앞에 두었습니다.
@@ -80,8 +80,8 @@ node checks/nar-josa-check.mjs DEMO-MA-002
 | nar-josa-check | 숫자 읽기 뒤 조사가 받침과 맞는지. 예를 들어 삼분의 이는 | O | O | 멈춤 | 넘김 |
 | sound-stt-check | 낭독 소리를 받아쓴 글이 낭독 글과 같은지 | O | O | 멈춤 | 넘김 |
 | text-mark-check | Figma 글의 문장 부호가 우리 글에 빠지지 않았는지 | | O | 멈춤 | 넘김 |
-| wrong-dim-check | 오답 카드 내용이 실제 화면에서 45% 로 흐려지는지 | O | O | 멈춤 | 넘김 |
-| wrap-check | 여러 줄 글이 Figma 보다 줄이 많거나 낱말 중간에서 꺾이지 않는지 | | O | 알림 | |
+| wrong-dim-check | 오답 카드 내용이 실제 화면에서 45%로 흐려지는지 | O | O | 멈춤 | 넘김 |
+| wrap-check | 여러 줄 글이 Figma보다 줄이 많거나 낱말 중간에서 꺾이지 않는지 | | O | 알림 | |
 | click-smoke | 모든 쪽의 누를 것을 한 번씩 눌러 스크립트 오류가 없는지 | O | O | 멈춤 | 못 넘김 |
 | preview-check | 사람이 남긴 walk 차례를 끝까지 돌려 기대대로인지 | O | O | 멈춤 | 못 넘김 |
 | solve-walk | 활동 쪽마다 끌기와 누르기를 다 해 보며 쪽 완료가 켜지는지 | O | O | 멈춤 | 못 넘김 |
@@ -89,51 +89,51 @@ node checks/nar-josa-check.mjs DEMO-MA-002
 
 몇 가지 규칙은 원본에서 그대로 옮겼습니다.
 
-- 일부러 다르게 둔 것은 차시의 `issues.md` 에 「누르기 점검 확인됨: 2쪽 — 까닭」 같은 줄을 적어야 그 대상만 멈춤에서 빠집니다. 사람이 까닭을 적은 기록이 남습니다.
-- 학습이 막히는 종류의 멈춤은 `--force` 로도 넘기지 못합니다.
-- 같은 차시는 하나씩, 다른 차시는 기본 3개까지 동시에 마무리합니다. 잠금 파일에 프로세스 번호를 적어 죽은 잠금은 풀고, 칸이 다 차면 줄을 서서 기다립니다. AI 작업자 여러 개가 같은 PC 에서 마무리를 돌렸기 때문에 필요했습니다.
+- 일부러 다르게 둔 것은 차시의 `issues.md`에 `누르기 점검 확인됨: 2쪽 - 까닭` 같은 줄을 적어야 그 대상만 멈춤에서 빠집니다. 사람이 까닭을 적은 기록이 남습니다.
+- 학습이 막히는 종류의 멈춤은 `--force`로도 넘기지 못합니다.
+- 같은 차시는 하나씩, 다른 차시는 기본 3개까지 동시에 마무리합니다. 잠금 파일에 프로세스 번호를 적어 죽은 잠금은 풀고, 칸이 다 차면 줄을 서서 기다립니다. AI 작업자 여러 개가 같은 PC에서 마무리를 돌렸기 때문에 필요했습니다.
 - 하위 점검이 네트워크 한 번 끊김으로 실패하면 그 단계만 다시 시도합니다.
 
 ## 샘플 차시
 
-`DEMO-MA-002` 에는 아래 잘못을 일부러 넣었습니다. 게이트를 돌리면 이 줄만 걸립니다.
+`DEMO-MA-002`에는 아래 잘못을 일부러 넣었습니다. 게이트를 돌리면 이 줄만 걸립니다.
 
 | 점검 | 쪽 | 넣은 잘못 | 결과 |
 |---|---|---|---|
-| nar-josa-check | 2 | 낭독 글 「삼분의 이은」 | 멈춤 |
+| nar-josa-check | 2 | 낭독 글 ‘삼분의 이은’ | 멈춤 |
 | sound-stt-check | 3 | 받아쓴 글이 낭독과 한 낱말 다름 | 멈춤 |
 | text-mark-check | 1 | Figma 제목 끝의 마침표가 우리 글에 없음 | 멈춤 |
-| wrong-dim-check | 3 | 오답 흐림이 45% 가 아니라 70% | 멈춤 |
+| wrong-dim-check | 3 | 오답 흐림이 45%가 아니라 70% | 멈춤 |
 | click-smoke | 2 | 누르면 스크립트 오류가 나는 단추 | 멈춤 |
 | solve-walk | 4 | 끌 카드를 다 놓아도 쪽 완료가 안 켜짐 | 멈춤 |
-| fig-pixel-check | 1 | 제목 상자가 Figma 보다 8px 아래 | 알림 |
+| fig-pixel-check | 1 | 제목 상자가 Figma보다 8px 아래 | 알림 |
 
-`DEMO-KO-001` 은 모든 점검을 통과합니다. walk 차례가 일부러 낭독 도중 쪽을 떠났다 돌아오기 때문에 그 낭독 두 개는 끝까지 확인 못 함 알림이 남습니다.
+`DEMO-KO-001`은 모든 점검을 통과합니다. walk 차례가 일부러 낭독 도중 쪽을 떠났다 돌아오기 때문에 그 낭독 두 개는 끝까지 확인 못 함 알림이 남습니다.
 
-샘플의 Figma 프레임은 `design/<쪽>.json` 에 노드로 적고, `node checks/design-render.mjs DEMO-KO-001 DEMO-MA-002` 로 PNG 를 그렸습니다. 이 PNG 는 윈도의 맑은 고딕과 Chrome 으로 그린 것이라, 다른 OS 에서는 이 명령을 다시 돌려야 픽셀 대조 차이가 0이 됩니다. 소리 파일은 저장소에 없고, 받아쓴 글을 `transcripts/` 에 미리 적어 두었습니다. 실제 소리를 받아쓸 때는 `--whisper` 를 줍니다.
+샘플의 Figma 프레임은 `design/<쪽>.json`에 노드로 적고, `node checks/design-render.mjs DEMO-KO-001 DEMO-MA-002`로 PNG를 그렸습니다. 이 PNG는 윈도의 맑은 고딕과 Chrome으로 그린 것이라, 다른 OS에서는 이 명령을 다시 돌려야 픽셀 대조 차이가 0이 됩니다. 소리 파일은 저장소에 없고, 받아쓴 글을 `transcripts/`에 미리 적어 두었습니다. 실제 소리를 받아쓸 때는 `--whisper`를 줍니다.
 
 ## 원본에서 옮긴 것과 새로 쓴 것
 
-옮긴 파일은 원본을 복사한 뒤 회사 편집기와 DB 를 읽던 자리를 샘플 차시와 미리보기 화면으로 바꾸고, 주석의 내부 기록을 일반 설명으로 줄였습니다. 판정 로직은 그대로 두었습니다. 각 파일 머리에 출처를 적었습니다.
+옮긴 파일은 원본을 복사한 뒤 회사 편집기와 DB를 읽던 자리를 샘플 차시와 미리보기 화면으로 바꾸고, 주석의 내부 기록을 일반 설명으로 줄였습니다. 판정 로직은 그대로 두었습니다. 각 파일 머리에 출처를 적었습니다.
 
 | 구분 | 파일 | 줄 수 |
 |---|---|---|
 | 옮김 | `pipeline/make.ts` | 574. 원본 1,503줄에서 편집기 전용 단계를 뺌 |
 | 옮김 | `pipeline/lib/net-retry.ts` | 106 |
-| 옮김 | `checks/` 의 click-smoke, preview-check, solve-walk, wrong-dim-check | 1,927 |
-| 옮김 | `checks/` 의 figma-layout-audit, fig-pixel-lib, fig-pixel-check, text-mark-check, wrap-check | 1,663 |
-| 옮김 | `checks/` 의 nar-josa-check, sound-stt-check, sound-stt.py | 421 |
-| 옮김 | `board/` 의 server, lib, run-job, index.html | 1,408 |
-| 옮김 | `notify/` 의 watch, source-example, run.vbs | 127 |
-| 옮김 | `excerpts/` 의 lock-gate, resume-on-return. 실행되지 않음 | 309 |
+| 옮김 | `checks/`의 click-smoke, preview-check, solve-walk, wrong-dim-check | 1,927 |
+| 옮김 | `checks/`의 figma-layout-audit, fig-pixel-lib, fig-pixel-check, text-mark-check, wrap-check | 1,663 |
+| 옮김 | `checks/`의 nar-josa-check, sound-stt-check, sound-stt.py | 421 |
+| 옮김 | `board/`의 server, lib, run-job, index.html | 1,408 |
+| 옮김 | `notify/`의 watch, source-example, run.vbs | 127 |
+| 옮김 | `excerpts/`의 lock-gate, resume-on-return. 실행되지 않음 | 309 |
 | 새로 씀 | `runtime/` 미리보기 화면 | 470 |
-| 새로 씀 | `checks/design-render.mjs`, `pipeline/lib/net-fail-fake.mjs`, `board/` 의 열기 cmd 3개 | 135 |
+| 새로 씀 | `checks/design-render.mjs`, `pipeline/lib/net-fail-fake.mjs`, `board/`의 열기 cmd 3개 | 135 |
 | 새로 씀 | `samples/`, `board/sample-jobs/`, `notify/sample-source.json`, 각 폴더 README | |
 
-`runtime/` 은 원본 편집기를 가져올 수 없어서 점검기가 쓰는 만큼만 흉내 낸 화면입니다. 낭독, 누르기, 끌어 놓기, 정답과 오답, 쪽 완료, 잠긴 다음 단추의 알럿, 쪽을 떠났다 돌아오면 끊긴 차례를 이어 가는 동작이 있습니다.
+`runtime/`은 원본 편집기를 가져올 수 없어서 점검기가 쓰는 만큼만 흉내 낸 화면입니다. 낭독, 누르기, 끌어 놓기, 정답과 오답, 쪽 완료, 잠긴 다음 단추의 알럿, 쪽을 떠났다 돌아오면 끊긴 차례를 이어 가는 동작이 있습니다.
 
 ## 공개본에서 뺀 것
 
 - 원본 편집기의 문서 구조에 묶인 단계. 페이지 틀 다시 만들기와 전후 비교, 위젯 이름 겹침, 개발 서버 올리기 같은 것입니다. `make.ts` 머리 주석에 한 줄씩 남겼습니다.
-- 원본 편집기 전용 점검 22종. [docs/recurrence.md](docs/recurrence.md) 에 「공개본에 없음」으로 표시했습니다.
+- 원본 편집기 전용 점검 22종. [docs/recurrence.md](docs/recurrence.md)에 ‘공개본에 없음’으로 표시했습니다.
 - 평가원 콘텐츠, 기획서, 회의 자료, 작업 기록, 계정 설정.
