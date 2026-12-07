@@ -1,0 +1,14 @@
+[
+  { "next": false, "tag": "낭독 중에는 다음 단추 닫힘" },
+  { "goto": 3, "title": "낱말 익히기" },
+  { "goto": 2, "title": "생각 열기" },
+  { "click": "NAV_NEXT" },
+  { "expect": { "vis": { "LOCK_TIP": true } }, "wait": 300, "tag": "잠긴 다음 단추 알럿" },
+  { "wait": 3000 },
+  { "expect": { "vis": { "LOCK_TIP": false } }, "wait": 300, "tag": "알럿 3초 뒤 사라짐" },
+  { "waitSound": true },
+  { "click": "CHOICE_1" },
+  { "expect": { "sound": false }, "wait": 800, "tag": "오답은 낭독 없이 효과음만" },
+  { "click": "CHOICE_2" },
+  { "next": true, "tag": "떠났다 와도 낭독을 이어 마치고 정답 뒤 다음 단추 열림" }
+]

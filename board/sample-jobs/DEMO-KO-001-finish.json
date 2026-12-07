@@ -1,0 +1,13 @@
+{
+  "name": "DEMO-KO-001-finish",
+  "account": "subA",
+  "session_id": "demo-session-ko-001",
+  "started_at": "2026-12-01T01:10:00.000Z",
+  "run_started_at": "2026-12-01T01:10:00.000Z",
+  "status": "running",
+  "last_line_at": "2026-12-01T01:12:40.000Z",
+  "claude_pid": null,
+  "stop_requested": false,
+  "runs": 1,
+  "model": "opus"
+}

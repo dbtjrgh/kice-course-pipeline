@@ -1,0 +1,49 @@
+{
+  "boards": {
+    "storyboards/DEMO-KO-001": {
+      "at": "2026-12-01T09:00:00.000Z",
+      "by": "기획 담당",
+      "name": "스토리보드 1차"
+    },
+    "storyboards/DEMO-MA-002": {
+      "at": "2026-12-01T09:30:00.000Z",
+      "by": "기획 담당",
+      "name": "스토리보드 1차"
+    },
+    "designs/DEMO-KO-001": {
+      "at": "2026-12-02T02:00:00.000Z",
+      "by": "디자인 담당",
+      "name": "디자인 1차"
+    }
+  },
+  "events": [
+    {
+      "id": 11,
+      "kind": "create",
+      "at": "2026-12-02T03:00:00.000Z",
+      "by_id": "reviewer-a",
+      "by_name": "검수자 A",
+      "content_id": "DEMO-KO-001",
+      "page_no": 2
+    },
+    {
+      "id": 12,
+      "kind": "comment",
+      "at": "2026-12-02T03:05:00.000Z",
+      "by_id": "reviewer-a",
+      "by_name": "검수자 A",
+      "content_id": "DEMO-KO-001",
+      "page_no": 2
+    },
+    {
+      "id": 13,
+      "kind": "create",
+      "at": "2026-12-02T03:10:00.000Z",
+      "by_id": "me",
+      "by_name": "나",
+      "content_id": "DEMO-MA-002",
+      "page_no": 1
+    }
+  ],
+  "maxId": 13
+}

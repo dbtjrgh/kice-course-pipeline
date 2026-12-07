@@ -1,0 +1,7 @@
+{"type":"board","role":"main","text":"<일 폴더>/DEMO-KO-001-finish.md 를 읽고 그대로 해 줘. 결과는 <일 폴더>/DEMO-KO-001-finish_결과.md","account":"subA","resume":false,"ts":"2026-12-01T01:10:00.000Z"}
+{"type":"system","subtype":"init","session_id":"demo-session-ko-001","model":"opus","_ts":"2026-12-01T01:10:03.000Z"}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"지시문을 읽고 점검 두 가지를 차례로 돌리겠습니다."},{"type":"tool_use","id":"toolu-demo-ko-1","name":"Read","input":{"file_path":"board/sample-jobs/DEMO-KO-001-finish.md"}}]},"_ts":"2026-12-01T01:10:08.000Z"}
+{"type":"user","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu-demo-ko-1","content":"# 할 일: DEMO-KO-001 finish 1차안 돌리기\n(줄임)","is_error":false}]},"_ts":"2026-12-01T01:10:09.000Z"}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"tool_use","id":"toolu-demo-ko-2","name":"Bash","input":{"command":"node checks/nar-josa-check.mjs DEMO-KO-001","description":"낭독 조사 점검"}}]},"_ts":"2026-12-01T01:11:30.000Z"}
+{"type":"user","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu-demo-ko-2","content":"✓ DEMO-KO-001 낭독 조사 점검 통과 (4쪽, 9줄)","is_error":false}]},"_ts":"2026-12-01T01:11:35.000Z"}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"낭독 조사 점검은 통과했습니다. 이어서 받아쓰기 대조를 돌립니다."},{"type":"tool_use","id":"toolu-demo-ko-3","name":"Bash","input":{"command":"node checks/sound-stt-check.mjs DEMO-KO-001","description":"받아쓰기 대조"}}]},"_ts":"2026-12-01T01:12:40.000Z"}

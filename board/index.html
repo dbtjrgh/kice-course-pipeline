@@ -1,0 +1,457 @@
+<!doctype html>
+<!-- 원본: 사내 PC 도구 sub-board/index.html (공개본에 맞게 줄임) -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 일꾼 현황판</title>
+<style>
+  :root {
+    --bg: #f4f6f9; --panel: #fff; --line: #dde2e9; --text: #1b2130; --muted: #667085; --faint: #a0a8b6;
+    --c2: #2563eb; --c2-soft: #e8f0ff; --c3: #c2410c; --c3-soft: #fdeee4; --pe: #15965a; --pe-soft: #e4f6ec; --mn: #6b5bd2; --mn-soft: #efecfc;
+    --user: #fff3dc; --tool: #eff1f4; --run: #2563eb; --err: #d33a3a; --err-soft: #fde8e8; --done: #8a93a3; --stop: #a07a12;
+    --bar: #e6e9ef;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #13161c; --panel: #1b1f27; --line: #2c323d; --text: #e6e9ee; --muted: #9aa3b2; --faint: #5d6575;
+      --c2: #6d9df5; --c2-soft: #1b2640; --c3: #f0915a; --c3-soft: #3a2418; --pe: #4cc98a; --pe-soft: #16301f; --mn: #a497f2; --mn-soft: #25213d;
+      --user: #3a301c; --tool: #232832; --run: #6d9df5; --err: #f07272; --err-soft: #3a1d1f; --done: #7d8697; --stop: #d6b252;
+      --bar: #2c323d;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { background: var(--bg); color: var(--text); font: 15px/1.55 "Malgun Gothic", "맑은 고딕", system-ui, sans-serif; display: flex; flex-direction: column; }
+  button { font: inherit; font-size: 14px; cursor: pointer; border: 1px solid var(--line); background: var(--panel); color: var(--text); border-radius: 7px; padding: 5px 12px; }
+  button:hover:not(:disabled) { border-color: var(--muted); }
+  button:disabled { opacity: .45; cursor: default; }
+  button.danger { color: var(--err); border-color: var(--err); }
+  [hidden] { display: none !important; }
+
+  /* 맨 위 */
+  header { display: flex; align-items: center; gap: 12px; padding: 10px 16px 0; flex-wrap: wrap; }
+  header h1 { font-size: 18px; margin: 0; flex: 1; }
+  #usage { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 10px 16px; }
+  .ucard { background: var(--panel); border: 1px solid var(--line); border-top: 5px solid var(--acc); border-radius: 10px; padding: 10px 14px; min-width: 0; }
+  .ucard h3 { margin: 0 0 6px; font-size: 15px; color: var(--acc); display: flex; gap: 8px; align-items: baseline; }
+  .ucard h3 small { color: var(--muted); font-weight: normal; font-size: 12px; margin-left: auto; }
+  .ucard.stale, .ucard.stale h3 { color: var(--faint); }
+  .ucard.stale .fill { background: var(--faint) !important; }
+  .meter { display: grid; grid-template-columns: 74px 1fr 46px; gap: 8px; align-items: center; font-size: 13px; margin: 3px 0; }
+  .meter .track { height: 10px; background: var(--bar); border-radius: 5px; overflow: hidden; }
+  .meter .fill { height: 100%; background: var(--acc); border-radius: 5px; }
+  .meter .fill.hi { background: var(--err); }
+  .meter b { text-align: right; }
+  .meter .rs { grid-column: 2 / 4; color: var(--muted); font-size: 12px; margin-top: -4px; }
+  .ucard .foot { color: var(--muted); font-size: 12.5px; margin-top: 4px; }
+  .ucard .rf { font-size: 12px; padding: 2px 10px; margin-left: 6px; }
+  .ucard .rnote { font-size: 12.5px; margin-top: 4px; color: var(--acc); }
+  .ucard .rnote .err { color: var(--err); }
+  .acc-main { --acc: var(--mn); --soft: var(--mn-soft); }
+  .acc-subA { --acc: var(--c2); --soft: var(--c2-soft); }
+  .acc-subB { --acc: var(--pe); --soft: var(--pe-soft); }
+  .nologin { color: var(--err); font-size: 12.5px; margin-top: 4px; }
+  .col .nologin { padding: 8px 14px; border-bottom: 1px solid var(--line); margin: 0; }
+
+  /* 계정 칸 (계정 수만큼) */
+  #cols { flex: 1; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 12px; padding: 0 16px 12px; min-height: 0; }
+  #cols.zoomed .col:not(.zoom-on) { display: none; }
+  .col { display: flex; flex-direction: column; min-height: 0; min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .band { background: var(--acc); color: #fff; padding: 8px 14px; display: flex; align-items: center; gap: 8px; }
+  .band h2 { margin: 0; font-size: 17px; flex: 1; }
+  .band button { background: rgba(255,255,255,.16); color: #fff; border-color: rgba(255,255,255,.5); font-size: 13px; padding: 3px 10px; }
+  .band button:hover { background: rgba(255,255,255,.28); border-color: #fff; }
+  .jobs { max-height: 34%; overflow-y: auto; border-bottom: 3px solid var(--soft); flex: none; }
+  .job { padding: 8px 14px; border-bottom: 1px solid var(--line); cursor: pointer; display: flex; gap: 10px; align-items: center; }
+  .job:hover { background: var(--bg); }
+  .job.sel { background: var(--soft); box-shadow: inset 4px 0 0 var(--acc); }
+  .job .info { flex: 1; min-width: 0; }
+  .job .nm { font-weight: 700; font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fn { color: var(--faint); font-weight: normal; font-size: 12px; margin-left: 6px; font-family: Consolas, monospace; }
+  .job .sub { color: var(--muted); font-size: 12.5px; }
+  .job .arc { font-size: 12px; padding: 2px 9px; white-space: nowrap; }
+  details.fold { border-top: 1px solid var(--line); }
+  details.fold > summary { padding: 7px 14px; cursor: pointer; color: var(--muted); font-size: 13.5px; font-weight: 600; background: var(--bg); }
+  details.fold .job { opacity: .78; padding-top: 6px; padding-bottom: 6px; }
+  details.fold .job .nm { font-size: 14.5px; font-weight: 600; }
+  details.fold .job.sel { opacity: 1; }
+  .none { color: var(--muted); text-align: center; padding: 18px; }
+
+  /* 상태 뱃지 */
+  .st { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 700; padding: 3px 11px; border-radius: 14px; white-space: nowrap; border: 1.5px solid currentColor; }
+  .st-running { color: var(--run); background: var(--c2-soft); }
+  .st-running::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: currentColor; animation: blink 1s infinite; }
+  .st-done { color: var(--done); } .st-done::before { content: "✓"; }
+  .st-error { color: #fff; background: var(--err); border-color: var(--err); } .st-error::before { content: "!"; }
+  .st-stopped { color: var(--stop); } .st-stopped::before { content: "■"; font-size: 10px; }
+  .st-unknown { color: var(--muted); }
+  @keyframes blink { 50% { opacity: .15; } }
+  .tag { font-size: 12px; padding: 1px 8px; border-radius: 10px; color: #fff; background: var(--acc); white-space: nowrap; }
+
+  /* 고른 일 */
+  .vhead { padding: 8px 14px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--line); }
+  .vhead .t { font-weight: 700; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .conv { flex: 1; overflow-y: auto; padding: 14px; min-height: 120px; }
+  .empty { color: var(--muted); text-align: center; margin-top: 50px; }
+  details.doc { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; margin: 0 0 12px; }
+  details.doc > summary { padding: 7px 12px; cursor: pointer; font-weight: 600; }
+  details.doc > .body { padding: 0 12px 10px; max-height: 60vh; overflow: auto; }
+  pre { white-space: pre-wrap; word-break: break-word; margin: 0; font: 13px/1.5 Consolas, "D2Coding", monospace; }
+  .msg { max-width: 92%; margin: 0 0 10px; padding: 9px 13px; border-radius: 10px; border: 1px solid var(--line); }
+  .msg .who { font-size: 12.5px; font-weight: 700; margin-bottom: 3px; }
+  .msg .txt { white-space: pre-wrap; word-break: break-word; }
+  .m-main { background: var(--mn-soft); } .m-main .who { color: var(--mn); }
+  .m-acct { background: var(--soft); border-left: 4px solid var(--acc); } .m-acct .who { color: var(--acc); }
+  .m-user { background: var(--user); margin-left: auto; }
+  .m-queued { background: var(--user); margin-left: auto; opacity: .6; border-style: dashed; }
+  details.tool { max-width: 92%; margin: 0 0 5px; background: var(--tool); border-radius: 6px; font-size: 13px; }
+  details.tool > summary { padding: 3px 10px; cursor: pointer; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  details.tool > div { padding: 4px 10px 8px; }
+  details.tool .res { border-top: 1px dashed var(--line); margin-top: 6px; padding-top: 6px; max-height: 360px; overflow: auto; }
+  .sys { color: var(--muted); font-size: 12.5px; margin: 4px 0 10px; }
+  .sys.err { color: var(--err); }
+  .compose { border-top: 1px solid var(--line); padding: 8px 14px; display: flex; gap: 8px; align-items: flex-end; }
+  .compose textarea { flex: 1; resize: vertical; min-height: 44px; max-height: 220px; font: inherit; padding: 7px 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--bg); color: var(--text); }
+  .compose button.send { background: var(--acc); border-color: var(--acc); color: #fff; }
+  .hint { font-size: 12.5px; color: var(--muted); padding: 0 14px 8px; }
+
+  /* 새 일 맡기기 · 줄 선 일 */
+  #work { display: grid; grid-template-columns: 1.1fr 1fr; gap: 12px; padding: 0 16px 10px; }
+  .box { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; min-width: 0; }
+  .box h3 { margin: 0 0 8px; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+  .box h3 small { color: var(--muted); font-weight: normal; font-size: 12px; }
+  .frow { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 6px; }
+  .frow label { font-size: 13px; color: var(--muted); }
+  .frow input, .frow select, #aText { font: inherit; font-size: 14px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--bg); color: var(--text); }
+  #aName { width: 170px; } #aDue { width: 120px; }
+  #aText { width: 100%; min-height: 64px; max-height: 220px; resize: vertical; margin-bottom: 6px; }
+  button.pri { background: var(--mn); border-color: var(--mn); color: #fff; }
+  #autoBtn.on { background: var(--pe); border-color: var(--pe); color: #fff; }
+  #qlist { max-height: 170px; overflow-y: auto; }
+  .qi { display: flex; gap: 8px; align-items: center; padding: 5px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+  .qi .n { font-weight: 600; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .qi .meta { color: var(--muted); font-size: 12.5px; white-space: nowrap; }
+  .qi button { padding: 1px 8px; font-size: 13px; }
+  .tag-any { color: var(--mn); border: 1px solid var(--mn); border-radius: 10px; padding: 0 7px; font-size: 12px; white-space: nowrap; }
+  .tag-subA { color: var(--c2); border: 1px solid var(--c2); border-radius: 10px; padding: 0 7px; font-size: 12px; white-space: nowrap; }
+  .tag-subB { color: var(--pe); border: 1px solid var(--pe); border-radius: 10px; padding: 0 7px; font-size: 12px; white-space: nowrap; }
+  #toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #333; color: #fff; padding: 8px 16px; border-radius: 6px; display: none; z-index: 9; }
+  @media (max-width: 900px) { #usage, #work { grid-template-columns: 1fr; } #cols { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>AI 일꾼 현황판</h1>
+  <span id="autoNote" style="color:var(--muted);font-size:13px"></span>
+  <button id="archAll" title="끝·오류·멈춤인 일을 모두 접힌 「끝난 일」 칸으로 옮깁니다 (파일은 지우지 않음)">끝난 일 모두 보관</button>
+  <button id="autoBtn" title="계정이 비고 5시간 한도 90% 미만이면 줄 맨 앞 일을 10초마다 꺼내 돌립니다">저절로 꺼내기: 꺼짐</button>
+</header>
+<section id="usage"></section>
+<section id="work">
+  <div class="box">
+    <h3>새 일 맡기기 <small>지시문은 &lt;일 폴더&gt;/&lt;일 이름&gt;.md 로 저장 · 보낸 사람 「사용자」</small></h3>
+    <div class="frow">
+      <input id="aName" placeholder="일 이름 (영문·숫자·-)" maxlength="80">
+      <select id="aAcc"><option value="any">비는 계정 아무거나</option><option value="subA">보조 계정 A</option><option value="subB">보조 계정 B</option></select>
+      <label>납품일 <input id="aDue" placeholder="2026.12.31"></label>
+    </div>
+    <textarea id="aText" placeholder="지시문 (여러 줄)"></textarea>
+    <div class="frow"><button class="pri" id="aNow">맡기기 (비었으면 바로 시작)</button><button id="aQueue">줄에만 넣기</button><span id="aMsg" style="font-size:13px;color:var(--muted)"></span></div>
+  </div>
+  <div class="box">
+    <h3>줄 선 일 <small>납품일 가까운 순 → 넣은 순 · 위·아래로 순서 바꿈</small></h3>
+    <div id="qlist"></div>
+  </div>
+</section>
+<main id="cols"></main>
+<div id="toast"></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const ACC = { main: '메인', subA: '보조 계정 A', subB: '보조 계정 B' };
+const SUB_KEYS = ['subA', 'subB'];   // 서버 ACCOUNTS 차례와 같게
+let ACCINFO = {};   // 서버가 준 계정 정보 { loggedIn, opener }
+const noLogin = (k) => ACCINFO[k] && ACCINFO[k].loggedIn === false;
+const noLoginMsg = (k) => `로그인 전 — ${esc(ACCINFO[k]?.opener || '')} 를 열고 /login`;
+const ST = { running: '실행 중', done: '끝', error: '오류', stopped: '멈춤', unknown: '모름' };
+const STALE_MS = 30 * 60 * 1000;
+let jobs = [];
+
+function esc(s) { return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+const p2 = (x) => String(x).padStart(2, '0');
+function fmt(iso) {
+  if (!iso) return '-';
+  const d = new Date(iso), n = new Date(), hm = `${p2(d.getHours())}:${p2(d.getMinutes())}`;
+  return d.toDateString() === n.toDateString() ? hm : `${d.getMonth() + 1}/${d.getDate()} ${hm}`;
+}
+function ago(iso) {
+  if (!iso) return '-'; const s = Math.max(0, (Date.now() - new Date(iso)) / 1000);
+  if (s < 60) return `${Math.floor(s)}초 전`; if (s < 3600) return `${Math.floor(s / 60)}분 전`;
+  if (s < 86400) return `${Math.floor(s / 3600)}시간 전`; return `${Math.floor(s / 86400)}일 전`;
+}
+function toast(t) { const e = $('#toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => e.style.display = 'none', 3000); }
+const stBadge = (s) => `<span class="st st-${s}">${ST[s] || esc(s)}</span>`;
+async function api(path, body) {
+  const r = await fetch(path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
+  const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || r.status); return j;
+}
+const order = (a, b) => ((b.status === 'running') - (a.status === 'running')) || String(b.last_at).localeCompare(String(a.last_at));
+
+// ── 사용량 칸 3개 ──
+function meter(label, w) {
+  if (!w || w.percent == null) return `<div class="meter"><span>${label}</span><span class="track"></span><b>모름</b></div>`;
+  const p = Math.max(0, Math.min(100, w.percent));
+  return `<div class="meter"><span>${label}</span><span class="track"><span class="fill${p >= 80 ? ' hi' : ''}" style="width:${p}%;display:block"></span></span><b>${w.percent}%</b>
+    ${w.resetsAt ? `<span class="rs">다시 참: ${fmt(w.resetsAt)}</span>` : ''}</div>`;
+}
+const num = (n) => n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e3 ? Math.round(n / 1e3) + 'K' : String(n);
+function renderUsage(u) {
+  const box = $('#usage'); box.innerHTML = '';
+  for (const k of ['main', ...SUB_KEYS]) {
+    const d = u[k] || { todayTokens: 0, todayRuns: 0 };
+    const stale = !d || !d.at || Date.now() - new Date(d.at) > STALE_MS;
+    const c = el('div', `ucard acc-${k}${stale ? ' stale' : ''}`);
+    let foot = '';
+    if (k === 'main') foot = d?.at ? '' : '아직 받은 값 없음 — [갱신]';
+    else foot = `오늘 쓴 토큰 ${num(d.todayTokens)} (입력·출력·캐시 읽기) · 오늘 실행 ${d.todayRuns}번${d.limitStatus && d.limitStatus !== 'allowed' ? ` · 한도 상태: ${esc(d.limitStatus)}` : ''}`;
+    let note = '', busy = false;
+    if (d?.refreshing || refreshClick[k] > Date.now()) { note = '갱신 중…'; busy = true; }
+    else if (noLogin(k)) note = `<span class="err">${noLoginMsg(k)}</span>`;
+    else if (d?.refreshError) note = `<span class="err">갱신 못 함: ${esc(d.refreshError)}</span>`;
+    else if (d?.refreshedAt && Date.now() - new Date(d.refreshedAt) < 60000) note = '방금 갱신';
+    c.innerHTML = `<h3>${ACC[k]}<small>${d?.at ? `마지막 갱신 ${ago(d.at)}${stale ? ' (오래됨)' : ''}` : '갱신 기록 없음'}<button class="rf"${busy ? ' disabled' : ''}>${busy ? '갱신 중…' : '갱신'}</button></small></h3>
+      ${meter('5시간 한도', d?.fiveHour)}${meter('주간 한도', d?.weekly)}${foot ? `<div class="foot">${foot}</div>` : ''}${note ? `<div class="rnote">${note}</div>` : ''}`;
+    $('.rf', c).onclick = () => refreshUsage(k);
+    box.appendChild(c);
+  }
+}
+
+const refreshClick = {};   // 누른 뒤 서버 답이 올 때까지 「갱신 중…」
+async function refreshUsage(k) {
+  try {
+    refreshClick[k] = Date.now() + 3000;
+    await api('/api/usage-refresh', { account: k });
+  } catch (e) { refreshClick[k] = 0; toast('갱신 못 함: ' + e.message); }
+  tick();
+}
+
+// ── 고른 일 보기 (칸마다 하나) ──
+class Viewer {
+  constructor(root, opts) {
+    this.root = root; this.name = null;
+    root.innerHTML = `<div class="vhead"><span class="t">${opts.placeholder}</span><span class="bd"></span><button class="danger stop" hidden>멈춤</button></div>
+      <div class="conv"><div class="empty">${opts.empty}</div></div>
+      <div class="compose"><textarea placeholder="보탤 말 (Ctrl+Enter 로 보내기)" disabled></textarea><button class="send" disabled>보내기</button></div><div class="hint"></div>`;
+    this.conv = $('.conv', root);
+    $('.stop', root).onclick = () => this.stop();
+    this.input = $('textarea', root);
+    $('.send', root).onclick = () => this.send();
+    this.input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); this.send(); } });
+  }
+  who() { return ACC[this.account] || '계정 모름'; }
+  select(name) {
+    this.name = name; this.s = { offset: 0, tools: {}, queuedKey: '' };
+    this.conv.innerHTML = '';
+    for (const k of ['top', 'stream', 'queue', 'bottom']) { this.s[k] = el('div'); this.conv.appendChild(this.s[k]); }
+    if (this.input) this.input.value = '';
+    this.load(true);
+  }
+  async load(scroll) {
+    if (!this.name) return;
+    const name = this.name, s = this.s;
+    let d; try { d = await api(`/api/job?name=${encodeURIComponent(name)}&offset=${s.offset}`); } catch { return; }
+    if (name !== this.name) return;
+    const conv = this.conv, atBottom = conv.scrollHeight - conv.scrollTop - conv.clientHeight < 60;
+    const m = d.meta; this.account = m?.account;
+    const status = m ? m.status : (jobs.find((j) => j.name === name)?.status || 'unknown');
+    $('.t', this.root).innerHTML = `${esc(d.title || name)}<span class="fn">${esc(name)}</span>`;
+    $('.t', this.root).title = name;
+    $('.bd', this.root).innerHTML = stBadge(status);
+    $('.stop', this.root).hidden = !(m && status === 'running' && m.claude_pid);
+    const ok = !!(m && m.session_id), noResume = '이 일은 이어 말할 수 없어요(현황판 전에 맡긴 일)';
+    this.input.disabled = !ok; $('.send', this.root).disabled = !ok;
+    this.input.placeholder = ok ? '보탤 말 (Ctrl+Enter 로 보내기)' : noResume;
+    $('.send', this.root).textContent = `${this.who()}에 보내기`;
+    $('.hint', this.root).textContent = !ok ? noResume
+      : status === 'running' ? `${this.who()}이(가) 실행 중 — 보내면 끝난 뒤 차례로 보냅니다.` : `보내면 ${this.who()}의 같은 세션으로 이어 말합니다.`;
+    if (d.md !== s.md) { s.md = d.md; s.top.innerHTML = ''; if (d.md != null) s.top.appendChild(doc(`지시문 (${name}.md)`, d.md, d.log != null || !d.lines.length && !s.offset)); }
+    if (d.log !== s.log) { s.log = d.log; if (d.log != null) { s.stream.innerHTML = ''; s.stream.appendChild(doc(`로그 (${name}_로그.txt)`, d.log, true)); } }
+    for (const ev of d.lines) this.render(ev);
+    s.offset = d.offset;
+    const qk = JSON.stringify(d.queued);
+    if (qk !== s.queuedKey) {
+      s.queuedKey = qk; s.queue.innerHTML = '';
+      d.queued.forEach((t) => s.queue.appendChild(el('div', 'msg m-queued', `<div class="who">사용자 → ${esc(this.who())} · 대기 중</div><div class="txt">${esc(t)}</div>`)));
+    }
+    if (d.result !== s.result) { s.result = d.result; s.bottom.innerHTML = ''; if (d.result != null) s.bottom.appendChild(doc(`결과 (${name}_결과.md)`, d.result, true)); }
+    if (scroll || atBottom) conv.scrollTop = conv.scrollHeight;
+  }
+  bubble(cls, who, text) { this.s.stream.appendChild(el('div', 'msg ' + cls, `<div class="who">${esc(who)}</div><div class="txt">${esc(text)}</div>`)); }
+  render(ev) {
+    const s = this.s, ts = ev.ts || ev._ts, acct = this.who();
+    if (ev.type === 'board') {
+      if (ev.role === 'user') this.bubble('m-user', `사용자 → ${acct} · ${fmt(ts)}`, ev.text);
+      else this.bubble('m-main', `${ACC.main} → ${acct}${ev.resume ? ' (이어 말하기)' : ''} · ${fmt(ts)}`, ev.text);
+    } else if (ev.type === 'assistant') {
+      for (const c of ev.message?.content || []) {
+        if (c.type === 'text' && c.text.trim()) this.bubble('m-acct', `${acct} · ${fmt(ts)}`, c.text);
+        else if (c.type === 'tool_use') {
+          const t = el('details', 'tool', `<summary>🔧 ${esc(acct)} · ${esc(toolSummary(c.name, c.input))}</summary><div><pre>${esc(JSON.stringify(c.input, null, 2))}</pre></div>`);
+          s.tools[c.id] = t; s.stream.appendChild(t);
+        }
+      }
+    } else if (ev.type === 'user') {
+      const content = ev.message?.content; if (!Array.isArray(content)) return;
+      for (const c of content) {
+        if (c.type !== 'tool_result') continue;
+        const t = s.tools[c.tool_use_id]; if (!t) continue;
+        t.lastChild.appendChild(el('div', 'res', `<pre>${esc(resultText(c.content).slice(0, 20000))}</pre>`));
+        if (c.is_error) t.querySelector('summary').textContent += '  ⚠ 오류';
+      }
+    } else if (ev.type === 'result') {
+      const x = el('div', 'sys' + (ev.is_error ? ' err' : ''));
+      x.textContent = `── ${acct} ${ev.is_error ? '오류로 끝' : '끝'} · ${ev.num_turns ?? '?'}턴${ev.duration_ms ? ' · ' + Math.round(ev.duration_ms / 1000) + '초' : ''}${ev.total_cost_usd != null ? ' · $' + ev.total_cost_usd.toFixed(3) : ''} ──`;
+      s.stream.appendChild(x);
+    } else if (ev.type === 'board_status') {
+      const x = el('div', 'sys' + (ev.status === 'error' ? ' err' : '')); x.textContent = `── ${ST[ev.status] || ev.status}: ${ev.text} ──`; s.stream.appendChild(x);
+    } else if (ev.type === 'board_stderr') {
+      s.stream.appendChild(el('details', 'tool', `<summary>⚠ ${esc(acct)} 오류 출력(stderr)</summary><div><pre>${esc(ev.text)}</pre></div>`));
+    } else if (ev.type === 'board_raw') {
+      const x = el('div', 'sys'); x.textContent = ev.text; s.stream.appendChild(x);
+    }
+  }
+  async send() {
+    const text = this.input.value.trim(); if (!text || !this.name) return;
+    try { const r = await api('/api/send', { name: this.name, text }); this.input.value = ''; toast(r.queued ? `${this.who()} 실행 중이라 줄 세움 — 끝나면 보냅니다` : `${this.who()}에 보냄`); this.load(true); }
+    catch (e) { toast('보내기 실패: ' + e.message); }
+  }
+  async stop() {
+    if (!this.name || !confirm(`${this.who()}의 「${this.name}」 실행을 멈출까요? (그 claude 프로세스만 끝냅니다)`)) return;
+    try { await api('/api/stop', { name: this.name }); toast('멈춤 요청함'); } catch (e) { toast('멈춤 실패: ' + e.message); }
+  }
+}
+function doc(title, text, open) { const e = el('details', 'doc', `<summary>${esc(title)}</summary><div class="body"><pre>${esc(text)}</pre></div>`); e.open = !!open; return e; }
+function toolSummary(name, input) {
+  input = input || {};
+  const v = input.command ?? input.file_path ?? input.pattern ?? input.path ?? input.description ?? input.prompt ?? '';
+  return `${name}${v ? ': ' + String(v).replace(/\s+/g, ' ').slice(0, 160) : ''}`;
+}
+function resultText(c) {
+  if (typeof c === 'string') return c;
+  if (Array.isArray(c)) return c.map((x) => x.type === 'text' ? x.text : `[${x.type}]`).join('\n');
+  return JSON.stringify(c, null, 2);
+}
+
+// ── 계정 칸 ──
+const cols = {};
+for (const k of SUB_KEYS) {
+  const col = el('section', `col acc-${k}`);
+  col.innerHTML = `<div class="band"><h2>${ACC[k]}</h2><button class="zoom">크게 보기</button><button class="term">${ACC[k]} 터미널 열기</button></div>
+    <div class="nologin" hidden></div><div class="jobs"></div><div class="viewer" style="display:flex;flex-direction:column;flex:1;min-height:0"></div>`;
+  $('#cols').appendChild(col);
+  const v = new Viewer($('.viewer', col), { placeholder: `${ACC[k]}의 일을 위에서 고르세요`, empty: `${ACC[k]} 일을 고르면 지시문·대화·결과가 여기 나옵니다.` });
+  cols[k] = { col, list: $('.jobs', col), nl: $('.nologin', col), v, auto: true };
+  $('.zoom', col).onclick = () => {
+    const c = $('#cols'), on = !col.classList.contains('zoom-on');
+    c.classList.toggle('zoomed', on);
+    document.querySelectorAll('#cols .col').forEach((x) => x.classList.remove('zoom-on'));
+    document.querySelectorAll('.zoom').forEach((b) => b.textContent = '크게 보기');
+    if (on) { col.classList.add('zoom-on'); $('.zoom', col).textContent = '모든 칸 보기'; }
+  };
+  $('.term', col).onclick = async () => { try { await api('/api/terminal', { account: k }); toast(`${ACC[k]} 터미널 창을 열었습니다`); } catch (e) { toast('열기 실패: ' + e.message); } };
+}
+
+const FIN = new Set(['done', 'error', 'stopped']);
+function jobRow(j, sel, acctName, onclick, arcBtn) {
+  const e = el('div', 'job' + (sel ? ' sel' : ''));
+  e.innerHTML = `<div class="info"><div class="nm" title="${esc(j.title || j.name)} (${esc(j.name)})">${esc(j.title || j.name)}<span class="fn">${esc(j.name)}</span></div>
+    <div class="sub"><span class="tag">${esc(acctName)}</span> 시작 ${fmt(j.started_at)} · 마지막 움직임 ${ago(j.last_at)}${j.queued ? ` · 대기 ${j.queued}` : ''}</div></div>${stBadge(j.status)}`;
+  if (arcBtn) {
+    const b = el('button', 'arc', arcBtn === 'archive' ? '보관' : '다시 위로');
+    b.title = arcBtn === 'archive' ? '접힌 「끝난 일」 칸으로 옮김 (파일은 남음)' : '위 목록으로 되살림';
+    b.onclick = (ev) => { ev.stopPropagation(); archive(j.name, arcBtn === 'archive'); };
+    e.appendChild(b);
+  }
+  e.onclick = onclick; return e;
+}
+async function archive(name, on) {
+  try { await api('/api/archive', { name, on }); toast(on ? '끝난 일 칸으로 옮김' : '위로 되살림'); tick(); }
+  catch (e) { toast('실패: ' + e.message); }
+}
+$('#archAll').onclick = async () => {
+  if (!confirm('끝·오류·멈춤인 일을 모두 접힌 「끝난 일」 칸으로 옮길까요? (파일은 지우지 않습니다)')) return;
+  try { const r = await api('/api/archive', { all: true }); toast(`${r.count}개 보관함`); tick(); } catch (e) { toast('실패: ' + e.message); }
+};
+function renderLists() {
+  for (const [k, c] of Object.entries(cols)) {
+    c.nl.hidden = !noLogin(k); if (noLogin(k)) c.nl.innerHTML = noLoginMsg(k);
+    const mine = jobs.filter((j) => j.account === k).sort(order);
+    const top = mine.filter((j) => !j.folded), folded = mine.filter((j) => j.folded);
+    if (c.auto && !c.v.name && top.length) c.v.select(top[0].name);   // 처음엔 맨 위 일을 열어 둠
+    const pick = (j) => () => { c.auto = false; c.v.select(j.name); renderLists(); };
+    const wasOpen = c.list.querySelector('details.fold')?.open || false, sc = c.list.scrollTop;
+    c.list.innerHTML = '';
+    if (!top.length) c.list.innerHTML = `<div class="none">${ACC[k]}에서 지금 하는 일이 없습니다</div>`;
+    for (const j of top) c.list.appendChild(jobRow(j, j.name === c.v.name, ACC[k], pick(j), FIN.has(j.status) ? 'archive' : null));
+    if (folded.length) {
+      const f = el('details', 'fold', `<summary>끝난 일 ${folded.length}개 (눌러서 펼침)</summary>`);
+      f.open = wasOpen;
+      for (const j of folded) f.appendChild(jobRow(j, j.name === c.v.name, ACC[k], pick(j), 'restore'));
+      c.list.appendChild(f);
+    }
+    c.list.scrollTop = sc;
+  }
+}
+
+// ── 새 일 맡기기 · 줄 ──
+const QACC = { any: '비는 계정 아무거나', subA: '보조 계정 A', subB: '보조 계정 B' };
+let autoOn = false, lastQ = '';
+async function assign(mode) {
+  const body = { name: $('#aName').value.trim(), account: $('#aAcc').value, due: $('#aDue').value.trim(), text: $('#aText').value, mode };
+  if (!body.name || !body.text.trim()) return toast('일 이름과 지시문을 쓰세요');
+  try {
+    const r = await api('/api/assign', body);
+    $('#aName').value = ''; $('#aText').value = ''; $('#aDue').value = '';
+    const m = r.started ? `「${body.name}」 ${ACC[r.started]}에서 바로 시작` : `「${body.name}」 줄에 넣음${autoOn ? '' : ' (저절로 꺼내기 꺼짐)'}`;
+    $('#aMsg').textContent = m; toast(m); tick();
+  } catch (e) { toast('맡기기 실패: ' + e.message); $('#aMsg').textContent = '실패: ' + e.message; }
+}
+$('#aNow').onclick = () => assign('now');
+$('#aQueue').onclick = () => assign('queue');
+$('#autoBtn').onclick = async () => { try { const r = await api('/api/auto', { on: !autoOn }); toast(`저절로 꺼내기 ${r.auto ? '켬' : '끔'}`); tick(); } catch (e) { toast('실패: ' + e.message); } };
+async function qop(name, op) {
+  if (op === 'remove' && !confirm(`「${name}」을(를) 줄에서 뺄까요? (지시문 파일은 남습니다)`)) return;
+  try { await api('/api/queue', { name, op }); tick(); } catch (e) { toast('실패: ' + e.message); }
+}
+function renderQueue(q, auto, note, busy) {
+  autoOn = auto;
+  const b = $('#autoBtn'); b.textContent = `저절로 꺼내기: ${auto ? '켜짐 — 끄기' : '꺼짐 — 켜기'}`; b.classList.toggle('on', auto);
+  $('#autoNote').textContent = (note ? note + ' · ' : '') + SUB_KEYS.map((k) => `${ACC[k]} ${noLogin(k) ? '로그인 전' : busy?.[k] ? '일하는 중' : '비어 있음'}`).join(' · ');
+  const key = JSON.stringify(q); if (key === lastQ) return; lastQ = key;
+  const box = $('#qlist'); box.innerHTML = '';
+  if (!q.length) { box.innerHTML = '<div class="none">줄 선 일이 없습니다</div>'; return; }
+  q.forEach((x, i) => {
+    const r = el('div', 'qi');
+    r.innerHTML = `<b>${i + 1}</b><span class="n" title="${esc(x.title || x.name)} (${esc(x.name)})">${esc(x.title || x.name)}<span class="fn">${esc(x.name)}</span></span><span class="tag-${esc(x.account)}">${esc(QACC[x.account] || x.account)}</span>
+      <span class="meta">${x.due ? '납품 ' + esc(x.due) : '납품일 없음'} · ${esc(x.added_by || '')} · ${fmt(x.added_at)}</span>
+      <button title="올리기">▲</button><button title="내리기">▼</button><button class="danger" title="빼기">빼기</button>`;
+    const [up, dn, rm] = r.querySelectorAll('button');
+    up.disabled = i === 0; dn.disabled = i === q.length - 1;
+    up.onclick = () => qop(x.name, 'up'); dn.onclick = () => qop(x.name, 'down'); rm.onclick = () => qop(x.name, 'remove');
+    box.appendChild(r);
+  });
+}
+
+async function tick() {
+  try {
+    const d = await api('/api/jobs'); jobs = d.jobs; ACCINFO = d.accounts || {};
+    renderUsage(d.usage); renderLists(); renderQueue(d.queue || [], !!d.auto, d.autoNote, d.busy);
+  } catch (e) { $('#usage').innerHTML = `<div class="none">서버 연결 안 됨: ${esc(e.message)}</div>`; }
+  for (const c of Object.values(cols)) c.v.load(false);
+}
+tick();
+setInterval(tick, 2000);
+</script>
+</body>
+</html>

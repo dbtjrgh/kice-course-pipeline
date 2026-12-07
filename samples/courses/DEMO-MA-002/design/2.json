@@ -1,0 +1,63 @@
+{
+  "frame": {
+    "w": 1920,
+    "h": 1080
+  },
+  "nodes": [
+    {
+      "name": "TXT_Q",
+      "type": "TEXT",
+      "x": 160,
+      "y": 140,
+      "w": 1300,
+      "h": 100,
+      "text": "삼분의 이를 나타낸 그림을 골라 보세요.",
+      "fontSize": 52,
+      "lines": 1
+    },
+    {
+      "name": "BTN_HINT",
+      "type": "TEXT",
+      "x": 1500,
+      "y": 140,
+      "w": 260,
+      "h": 100,
+      "text": "힌트",
+      "fontSize": 40,
+      "lines": 1
+    },
+    {
+      "name": "CHOICE_1",
+      "type": "TEXT",
+      "x": 260,
+      "y": 520,
+      "w": 400,
+      "h": 220,
+      "text": "세 조각 중 한 조각",
+      "fontSize": 42,
+      "lines": 1
+    },
+    {
+      "name": "CHOICE_2",
+      "type": "TEXT",
+      "x": 760,
+      "y": 520,
+      "w": 400,
+      "h": 220,
+      "text": "세 조각 중 두 조각",
+      "fontSize": 42,
+      "lines": 1
+    },
+    {
+      "name": "CHOICE_3",
+      "type": "TEXT",
+      "x": 1260,
+      "y": 520,
+      "w": 400,
+      "h": 220,
+      "text": "네 조각 중 두 조각",
+      "fontSize": 42,
+      "lines": 1
+    }
+  ]
+}

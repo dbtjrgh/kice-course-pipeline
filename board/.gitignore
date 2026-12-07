@@ -1,0 +1,6 @@
+# 공개본용으로 새로 씀: 로그인 자격과 브라우저 프로필, 실행 중 설정은 올리지 않음
+.claude-*/
+.browser-sub*/
+settings.json
+mcp.json
+*.tmp

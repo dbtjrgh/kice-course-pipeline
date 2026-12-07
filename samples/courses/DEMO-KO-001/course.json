@@ -1,0 +1,73 @@
+{
+  "id": "DEMO-KO-001",
+  "title": "봄 낱말 익히기",
+  "subject": "KO",
+  "size": [1920, 1080],
+  "note": "공개본용 가짜 샘플 차시. 모든 점검을 통과하도록 만들었다. 글은 지어낸 것.",
+  "pages": [
+    {
+      "no": 1, "kind": "intro", "title": "차시소개", "done": "narration",
+      "narration": [
+        { "id": "N1", "text": "오늘은 봄에 볼 수 있는 낱말을 함께 익혀 보아요.", "sound": "DEMO-KO-001_p1_n1.wav" }
+      ],
+      "widgets": [
+        { "id": "TXT_TITLE", "type": "text", "x": 160, "y": 200, "w": 1600, "h": 120, "text": "봄 낱말 익히기", "font": 72 },
+        { "id": "IMG_MAIN", "type": "image", "x": 660, "y": 380, "w": 600, "h": 400, "text": "봄 풍경 그림", "font": 36 }
+      ]
+    },
+    {
+      "no": 2, "kind": "activity", "title": "생각 열기", "done": "correct", "wrong": { "dim": 0.45 },
+      "narration": [
+        { "id": "N1", "text": "그림을 보고 알맞은 낱말을 골라 보세요.", "sound": "DEMO-KO-001_p2_n1.wav" }
+      ],
+      "widgets": [
+        { "id": "TXT_Q", "type": "text", "x": 160, "y": 140, "w": 1600, "h": 100, "text": "노란 꽃의 이름은 무엇일까요?", "font": 52 },
+        { "id": "IMG_Q", "type": "image", "x": 760, "y": 280, "w": 400, "h": 300, "text": "노란 꽃 그림", "font": 32 },
+        { "id": "CHOICE_1", "type": "button", "choice": true, "answer": false, "x": 260, "y": 680, "w": 400, "h": 160, "text": "진달래", "font": 48 },
+        { "id": "CHOICE_2", "type": "button", "choice": true, "answer": true, "x": 760, "y": 680, "w": 400, "h": 160, "text": "개나리", "font": 48 },
+        { "id": "CHOICE_3", "type": "button", "choice": true, "answer": false, "x": 1260, "y": 680, "w": 400, "h": 160, "text": "단풍잎", "font": 48 }
+      ]
+    },
+    {
+      "no": 3, "kind": "activity", "title": "낱말 익히기", "done": "drops",
+      "narration": [
+        { "id": "N1", "text": "낱말 카드를 알맞은 그림 아래에 놓아 보세요.", "sound": "DEMO-KO-001_p3_n1.wav" }
+      ],
+      "widgets": [
+        { "id": "IMG_1", "type": "image", "x": 260, "y": 140, "w": 360, "h": 260, "text": "나비 그림", "font": 32 },
+        { "id": "IMG_2", "type": "image", "x": 780, "y": 140, "w": 360, "h": 260, "text": "새싹 그림", "font": 32 },
+        { "id": "IMG_3", "type": "image", "x": 1300, "y": 140, "w": 360, "h": 260, "text": "벚꽃 그림", "font": 32 },
+        { "id": "SLOT_1", "type": "drop", "x": 300, "y": 440, "w": 280, "h": 130 },
+        { "id": "SLOT_2", "type": "drop", "x": 820, "y": 440, "w": 280, "h": 130 },
+        { "id": "SLOT_3", "type": "drop", "x": 1340, "y": 440, "w": 280, "h": 130 },
+        { "id": "CARD_1", "type": "drag", "target": "SLOT_3", "x": 320, "y": 720, "w": 240, "h": 110, "text": "벚꽃", "font": 46 },
+        { "id": "CARD_2", "type": "drag", "target": "SLOT_1", "x": 840, "y": 720, "w": 240, "h": 110, "text": "나비", "font": 46 },
+        { "id": "CARD_3", "type": "drag", "target": "SLOT_2", "x": 1360, "y": 720, "w": 240, "h": 110, "text": "새싹", "font": 46 }
+      ]
+    },
+    {
+      "no": 4, "kind": "activity", "title": "소리 내어 읽기", "done": "clicks",
+      "narration": [
+        { "id": "N1", "text": "단추를 눌러 문장을 들어 보세요.", "sound": "DEMO-KO-001_p4_n1.wav" },
+        { "id": "N2", "text": "봄바람이 살랑살랑 불어요.", "sound": "DEMO-KO-001_p4_n2.wav", "auto": false },
+        { "id": "N3", "text": "새싹이 쏙쏙 돋아나요.", "sound": "DEMO-KO-001_p4_n3.wav", "auto": false }
+      ],
+      "widgets": [
+        { "id": "TXT_S1", "type": "text", "x": 260, "y": 260, "w": 1000, "h": 100, "text": "봄바람이 살랑살랑 불어요.", "font": 52 },
+        { "id": "LISTEN_1", "type": "button", "say": "N2", "required": true, "x": 1340, "y": 250, "w": 320, "h": 120, "text": "듣기", "font": 44 },
+        { "id": "TXT_S2", "type": "text", "x": 260, "y": 520, "w": 1000, "h": 100, "text": "새싹이 쏙쏙 돋아나요.", "font": 52 },
+        { "id": "LISTEN_2", "type": "button", "say": "N3", "required": true, "x": 1340, "y": 510, "w": 320, "h": 120, "text": "듣기", "font": 44 }
+      ]
+    },
+    {
+      "no": 5, "kind": "outro", "title": "차시정리", "done": "narration",
+      "narration": [
+        { "id": "N1", "text": "오늘 배운 봄 낱말을 다시 떠올려 보세요. 참 잘했어요.", "sound": "DEMO-KO-001_p5_n1.wav" }
+      ],
+      "widgets": [
+        { "id": "TXT_SUM_T", "type": "text", "x": 160, "y": 200, "w": 1600, "h": 100, "text": "오늘 배운 낱말", "font": 60 },
+        { "id": "TXT_SUM", "type": "text", "x": 160, "y": 400, "w": 1600, "h": 100, "text": "개나리, 나비, 새싹, 벚꽃", "font": 52 }
+      ]
+    }
+  ]
+}

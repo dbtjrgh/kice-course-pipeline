@@ -1,0 +1,52 @@
+{
+  "frame": {
+    "w": 1920,
+    "h": 1080
+  },
+  "nodes": [
+    {
+      "name": "TXT_S1",
+      "type": "TEXT",
+      "x": 260,
+      "y": 260,
+      "w": 1000,
+      "h": 100,
+      "text": "봄바람이 살랑살랑 불어요.",
+      "fontSize": 52,
+      "lines": 1
+    },
+    {
+      "name": "LISTEN_1",
+      "type": "TEXT",
+      "x": 1340,
+      "y": 250,
+      "w": 320,
+      "h": 120,
+      "text": "듣기",
+      "fontSize": 44,
+      "lines": 1
+    },
+    {
+      "name": "TXT_S2",
+      "type": "TEXT",
+      "x": 260,
+      "y": 520,
+      "w": 1000,
+      "h": 100,
+      "text": "새싹이 쏙쏙 돋아나요.",
+      "fontSize": 52,
+      "lines": 1
+    },
+    {
+      "name": "LISTEN_2",
+      "type": "TEXT",
+      "x": 1340,
+      "y": 510,
+      "w": 320,
+      "h": 120,
+      "text": "듣기",
+      "fontSize": 44,
+      "lines": 1
+    }
+  ]
+}

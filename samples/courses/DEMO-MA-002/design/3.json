@@ -1,0 +1,52 @@
+{
+  "frame": {
+    "w": 1920,
+    "h": 1080
+  },
+  "nodes": [
+    {
+      "name": "TXT_Q",
+      "type": "TEXT",
+      "x": 160,
+      "y": 140,
+      "w": 1600,
+      "h": 100,
+      "text": "사분의 일만큼 색칠한 것을 골라 보세요.",
+      "fontSize": 52,
+      "lines": 1
+    },
+    {
+      "name": "CHOICE_1",
+      "type": "TEXT",
+      "x": 260,
+      "y": 400,
+      "w": 400,
+      "h": 300,
+      "text": "넷 중 둘 색칠",
+      "fontSize": 42,
+      "lines": 1
+    },
+    {
+      "name": "CHOICE_2",
+      "type": "TEXT",
+      "x": 760,
+      "y": 400,
+      "w": 400,
+      "h": 300,
+      "text": "넷 중 하나 색칠",
+      "fontSize": 42,
+      "lines": 1
+    },
+    {
+      "name": "CHOICE_3",
+      "type": "TEXT",
+      "x": 1260,
+      "y": 400,
+      "w": 400,
+      "h": 300,
+      "text": "셋 중 하나 색칠",
+      "fontSize": 42,
+      "lines": 1
+    }
+  ]
+}

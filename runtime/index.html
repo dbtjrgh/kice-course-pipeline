@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!-- 공개본용으로 새로 씀 — 미리보기 바깥 창: 쪽 고르기 막대 + 실행 창(iframe). 실행은 stage.html·player.js -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>차시 미리보기</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #20262d; font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; overflow: hidden; }
+  .pv-bar { height: 40px; display: flex; align-items: center; gap: 12px; padding: 0 12px; color: #e8edf2; font-size: 14px; box-sizing: border-box; }
+  .pv-bar select { font-size: 14px; padding: 2px 6px; min-width: 220px; }
+  .pv-frame { display: block; width: 100%; height: calc(100% - 40px); border: 0; background: #000; }
+  .pv-err { color: #ffb4a8; }
+</style>
+</head>
+<body>
+<div class="pv-bar">
+  <span id="pv-course">차시</span>
+  <select id="pv-page" class="pv-select" aria-label="쪽 이동"></select>
+  <span id="pv-msg" class="pv-err"></span>
+</div>
+<iframe class="pv-frame" id="pv-frame" title="실행 창"></iframe>
+<script>
+(async () => {
+  const q = new URLSearchParams(location.search);
+  const course = (q.get('course') || '').trim();
+  const start = Number(q.get('page') || 1);
+  const sel = document.getElementById('pv-page');
+  const frame = document.getElementById('pv-frame');
+  const msg = (t) => { document.getElementById('pv-msg').textContent = t; };
+  if (!/^[A-Z0-9]+-[A-Z]{2}-\d+$/.test(course)) return msg('주소에 ?course=<차시ID> 가 필요합니다');
+  let doc;
+  try {
+    const r = await fetch(`/samples/courses/${course}/course.json`, { cache: 'no-store' });
+    if (!r.ok) throw new Error(`course.json ${r.status}`);
+    doc = await r.json();
+  } catch (e) { return msg(`${course} 를 못 읽음 — ${e.message}`); }
+  document.getElementById('pv-course').textContent = `${doc.id} ${doc.title || ''}`;
+  for (const p of doc.pages) {
+    const o = document.createElement('option');
+    o.value = String(p.no);
+    o.textContent = `${p.no} · ${p.title || ''}`;
+    sel.appendChild(o);
+  }
+  const first = doc.pages.some((p) => p.no === start) ? start : doc.pages[0].no;
+  sel.value = String(first);
+  // 쪽 고르기 → 실행 창에 이동 요청
+  sel.addEventListener('change', () => frame.contentWindow.postMessage({ cp: 'goto', pid: sel.value }, '*'));
+  // 실행 창 → 쪽 열림(다음 단추 등으로 옮겨 가도 막대가 따라감)
+  window.addEventListener('message', (ev) => {
+    const d = ev.data;
+    if (d && d.cp === 'pageRun' && sel.value !== d.pid) sel.value = d.pid;
+  });
+  frame.src = `stage.html?course=${encodeURIComponent(course)}&page=${first}`;
+})();
+</script>
+</body>
+</html>

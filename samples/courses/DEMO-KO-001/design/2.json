@@ -1,0 +1,63 @@
+{
+  "frame": {
+    "w": 1920,
+    "h": 1080
+  },
+  "nodes": [
+    {
+      "name": "TXT_Q",
+      "type": "TEXT",
+      "x": 160,
+      "y": 140,
+      "w": 1600,
+      "h": 100,
+      "text": "노란 꽃의 이름은 무엇일까요?",
+      "fontSize": 52,
+      "lines": 1
+    },
+    {
+      "name": "IMG_Q",
+      "type": "TEXT",
+      "x": 760,
+      "y": 280,
+      "w": 400,
+      "h": 300,
+      "text": "노란 꽃 그림",
+      "fontSize": 32,
+      "lines": 1
+    },
+    {
+      "name": "CHOICE_1",
+      "type": "TEXT",
+      "x": 260,
+      "y": 680,
+      "w": 400,
+      "h": 160,
+      "text": "진달래",
+      "fontSize": 48,
+      "lines": 1
+    },
+    {
+      "name": "CHOICE_2",
+      "type": "TEXT",
+      "x": 760,
+      "y": 680,
+      "w": 400,
+      "h": 160,
+      "text": "개나리",
+      "fontSize": 48,
+      "lines": 1
+    },
+    {
+      "name": "CHOICE_3",
+      "type": "TEXT",
+      "x": 1260,
+      "y": 680,
+      "w": 400,
+      "h": 160,
+      "text": "단풍잎",
+      "fontSize": 48,
+      "lines": 1
+    }
+  ]
+}

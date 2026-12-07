@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(./deploy.sh:*)",
+      "Bash(git push:*)",
+      "Bash(ssh:*)",
+      "Bash(scp:*)",
+      "Bash(rsync:*)"
+    ]
+  }
+}

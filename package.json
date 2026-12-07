@@ -1,0 +1,18 @@
+{
+  "name": "kice-course-pipeline",
+  "version": "1.0.0",
+  "private": true,
+  "description": "교육 콘텐츠 차시 양산용 게이트 파이프라인과 자동 점검 도구 (공개본)",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "preview": "node runtime/serve.mjs",
+    "make": "node pipeline/make.ts",
+    "board": "node board/server.mjs",
+    "notify": "node notify/watch.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0",
+    "tsx": "^4.19.0"
+  }
+}

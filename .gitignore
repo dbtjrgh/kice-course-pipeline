@@ -1,0 +1,12 @@
+node_modules/
+.work/
+*.log
+.env
+*.env
+*.tmp
+board/.claude-*/
+board/.browser-sub*/
+board/settings.json
+board/mcp.json
+notify/state.json
+notify/log.txt
